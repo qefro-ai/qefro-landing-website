@@ -6390,6 +6390,18 @@ a.pipeline-node:hover {
   color: #c4b5fd;
 }
 
+/* Responsive: verticals cards on tablet → 2 cols, mobile → 1 col */
+@media (max-width: 1024px) {
+  .verticals-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .verticals-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 7. AEO & GEO Direct Answer Grounding Block */
 .aeo-summary-strip {
   padding: 2rem 0;
