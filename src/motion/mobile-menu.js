@@ -29,8 +29,10 @@ export function initMobileMenu() {
   });
 
   // Clicking anywhere outside the header closes the menu.
+  // composedPath stays valid after the toggle swaps its icon: header.contains()
+  // would miss the detached <path> and immediately close the menu again.
   document.addEventListener("click", (event) => {
-    if (open && !header.contains(event.target)) setOpen(false);
+    if (open && !event.composedPath().includes(header)) setOpen(false);
   });
 
   // Navigating from the panel closes the menu behind the new page.
