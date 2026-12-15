@@ -1950,8 +1950,8 @@ button.widget-demo-card:focus-visible {
 }
 
 /* The header ignores pointer events so the page can scroll under the floating
-   pill. The menu panel lives outside that pill, so it must opt back in —
-   otherwise taps fall through and the menu closes without following the link. */
+   pill. The open menu panel opts back in on its own, so the transparent
+   header gutters stay click-through. */
 .mobile-panel {
   display: none;
   pointer-events: none;
@@ -1968,7 +1968,6 @@ button.widget-demo-card:focus-visible {
   color: var(--color-on-primary);
 }
 .mobile-panel .btn:hover { color: var(--color-on-primary); }
-.site-header.is-open { pointer-events: auto; }
 .site-header.is-open .mobile-panel {
   display: flex;
   flex-direction: column;
